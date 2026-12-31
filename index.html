@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QC HARMONY — Undangan Turnamen MLBB</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #111622;
+      --surface-2: #182032;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.14), transparent 50%),
+        var(--bg);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .cover.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 7vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #041018;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .time-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 22px;
+      color: var(--accent-2);
+    }
+
+    .time-box span {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .teams {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .team {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .share-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .qr-wrap img {
+      width: 196px;
+      height: 196px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover" id="cover" aria-label="Sampul Undangan">
+    <div class="cover-card">
+      <div class="badge">Offline Tournament MLBB</div>
+      <h1>QC HARMONY</h1>
+      <p class="subtitle">10 Januari 2027 &bull; RRQ Arena Bandung</p>
+      <button type="button" class="btn btn-primary" id="openInviteBtn">BUKA UNDANGAN</button>
+    </div>
+  </section>
+
+  <main id="inviteContent">
+    <section class="card">
+      <div class="badge">Undangan Resmi</div>
+      <h1>QC HARMONY</h1>
+      <p class="meta">Tanggal: 10 Januari 2027 &bull; Lokasi: RRQ Arena Bandung</p>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><strong id="days">00</strong><span>Hari</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>Jam</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>Menit</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>Detik</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lokasi &amp; Akses</h2>
+      <p class="meta">RRQ Arena Bandung, Kota Bandung, Jawa Barat.</p>
+      <a
+        class="btn btn-secondary"
+        href="https://www.google.com/maps/search/?api=1&query=RRQ+Arena+Bandung"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Buka Peta RRQ Arena Bandung
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Tim Peserta (9 Tim)</h2>
+      <div class="teams">
+        <div class="team">1. Supremacy</div>
+        <div class="team">2. Gebay Esport</div>
+        <div class="team">3. Subaja</div>
+        <div class="team">4. Nyawit Tim</div>
+        <div class="team">5. Kopdes Tim</div>
+        <div class="team">6. Ompreng Tim</div>
+        <div class="team">7. Old Boys</div>
+        <div class="team">8. Young Boys</div>
+        <div class="team">9. NCEP</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bagikan Link &amp; QR Undangan</h2>
+      <div class="share-row">
+        <input
+          type="url"
+          class="input"
+          id="shareUrlInput"
+          placeholder="Tempel link https:// undangan publik di sini"
+        />
+        <button type="button" class="btn btn-secondary" id="updateQrBtn">Perbarui QR &amp; Salin Link</button>
+        <div class="status" id="shareStatus"></div>
+        <div class="qr-wrap">
+          <img id="qrImage" alt="QR Code Link Undangan QC HARMONY" />
+          <span class="meta" id="qrCaption"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const cover = document.getElementById("cover");
+      const openBtn = document.getElementById("openInviteBtn");
+      const shareInput = document.getElementById("shareUrlInput");
+      const updateQrBtn = document.getElementById("updateQrBtn");
+      const qrImage = document.getElementById("qrImage");
+      const qrCaption = document.getElementById("qrCaption");
+      const shareStatus = document.getElementById("shareStatus");
+
+      function openInvitation() {
+        if (cover) {
+          cover.classList.add("is-hidden");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener("click", openInvitation);
+      }
+
+      const targetDate = new Date("2027-01-10T09:00:00+07:00").getTime();
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetDate - Date.now());
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        if (daysEl) daysEl.textContent = String(d).padStart(2, "0");
+        if (hoursEl) hoursEl.textContent = String(h).padStart(2, "0");
+        if (minutesEl) minutesEl.textContent = String(m).padStart(2, "0");
+        if (secondsEl) secondsEl.text
